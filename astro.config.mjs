@@ -16,7 +16,7 @@ export default defineConfig({
 		starlight({
 			title: 'Lanterna Rubra',
 			description:
-				'Repository hygiene as code: an organization writes its standards as tested recipes, and Lanterna Rubra holds every repository to them.',
+				'Repository standards as code: an organization writes them as tested recipes, and Lanterna Rubra holds every repository to them.',
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/lanterna-rubra/lanterna-rubra' }],
 			// The date under each page is the date of the last commit that changed it.
 			lastUpdated: true,
