@@ -1,40 +1,36 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Lanterna Rubra
+description: Repository hygiene as code — an organization's standards, written as tested recipes and held on every repository it owns.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  tagline: Repository hygiene as code. Write your standards once, as small tested recipes, and hold every repository you own to them.
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Start here
+      link: start/what-it-is/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
+    - text: The project on GitHub
+      link: https://github.com/lanterna-rubra/lanterna-rubra
       icon: external
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
-
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
+	<Card title="Standards as recipes" icon="document">
+		A recipe checks one thing — that a repository has a license, that its default branch is
+		protected — and, where it makes sense, knows the fix. A few lines of YAML, or TypeScript.
 	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
+	<Card title="Every repository, every night" icon="star">
+		The server reads a whole GitHub organization, evaluates each repository against the recipes
+		that apply to it, and after the first run looks again only at what changed.
 	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
+	<Card title="Scores that mean something" icon="information">
+		Policies say which standards count where. Every repository gets a score, every failure is
+		followed from the day it opens to the day it is fixed.
 	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
+	<Card title="Fixes as pull requests" icon="github">
+		A fix is made on a copy and checked before anyone sees it, then delivered as one pull
+		request. It never merges: people do.
 	</Card>
 </CardGrid>

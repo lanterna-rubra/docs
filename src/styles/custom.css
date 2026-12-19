@@ -1,0 +1,13 @@
+/* The accent of the site: the red of the lantern, in place of Starlight's blue.
+   Dark is Starlight's default theme; light is set apart below. */
+:root {
+	--sl-color-accent-low: #4a1212;
+	--sl-color-accent: #d92d2d;
+	--sl-color-accent-high: #f8c9c9;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #fbdcdc;
+	--sl-color-accent: #b91c1c;
+	--sl-color-accent-high: #5c0f0f;
+}

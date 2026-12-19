@@ -1,49 +1,64 @@
-# Starlight Starter Kit: Basics
+# Lanterna Rubra — the documentation site
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+The guides, examples and best practices of [Lanterna Rubra](https://github.com/lanterna-rubra/lanterna-rubra),
+as a site: <https://lanterna-rubra.github.io/docs/>.
 
-```
-bun create astro@latest -- --template starlight
-```
+Built with [Starlight](https://starlight.astro.build), on [Astro](https://astro.build), and run
+with [Bun](https://bun.sh).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The `docs/` directory of the product's repository is the source of facts — what a setting does,
+what a command answers. This site is written for a reader, not copied from it.
 
-## 🚀 Project Structure
+## Working on it
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```bash
+bun install
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+```bash
+bun run dev
+```
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+The site is then at <http://localhost:4321>, and a saved page is reloaded by itself.
 
-Static assets, like favicons, can be placed in the `public/` directory.
+| Command | What it does |
+|---|---|
+| `bun run dev` | Serves the site on this machine. |
+| `bun run build` | Builds the site into `dist/`, and its search index. A page with wrong frontmatter stops it. |
+| `bun run preview` | Serves what `build` made. |
 
-## 🧞 Commands
+## Where things are
 
-All commands are run from the root of the project, from a terminal:
+| | |
+|---|---|
+| `src/content/docs/` | The pages. A file is a page, and its path is its address. |
+| `src/content/docs/index.mdx` | The landing page. |
+| `astro.config.mjs` | The site's title, its sidebar, and where it is served. |
+| `src/styles/custom.css` | The site's colors. |
+| `public/` | Files served as they are: the favicon. |
+| `.github/workflows/deploy.yml` | Builds every pull request; publishes `main`. |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+## Adding a page
 
-## 👀 Want to learn more?
+Put a `.md` or `.mdx` file in one of the sidebar's directories — `start`, `guides`,
+`examples`, `practices` — and it appears in that group:
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+```md
+---
+title: The title of the page
+description: One sentence, shown to search engines and in link previews.
+sidebar:
+  order: 2
+---
+
+The page.
+```
+
+Link from one page to another with a relative path (`../guides/first-recipe/`), not one that
+begins with `/`: the published site lives under `/docs`, and a path from the root leaves it.
+
+## Publishing
+
+A push to `main` builds the site and publishes it to GitHub Pages. The workflow asks Pages
+where the repository is served and builds for that address, so nothing changes here if the
+repository is renamed or given a domain of its own.

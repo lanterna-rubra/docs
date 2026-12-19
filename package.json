@@ -1,13 +1,13 @@
 {
   "name": "lr-docs",
+  "private": true,
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 bunx --bun astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 bunx --bun astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 bunx --bun astro preview",
+    "astro": "ASTRO_TELEMETRY_DISABLED=1 bunx --bun astro"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
