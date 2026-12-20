@@ -38,6 +38,8 @@ the organization owns, every night.
 
 ## Where next
 
-The guides that follow are being written. Until they are here, the
-[project's own documentation](https://github.com/lanterna-rubra/lanterna-rubra#documentation)
-covers installing the server, writing recipes and running `lr`.
+[Try Lanterna Rubra locally with Docker Compose](../quick-start/). Create a read-only
+GitHub App, check a repository for a changelog, then add the file and watch the check pass.
+
+The [project documentation](https://github.com/lanterna-rubra/lanterna-rubra#documentation-for-v04)
+covers writing more recipes, using the CLI and running the server in production.
