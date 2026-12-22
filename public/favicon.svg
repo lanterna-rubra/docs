@@ -1,7 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-	<!-- A placeholder: a red lantern. Replace it with the project's own mark. -->
-	<path d="M12 4h8v3h-8z" fill="#7a1616" />
-	<rect x="8" y="7" width="16" height="18" rx="6" fill="#d92d2d" />
-	<path d="M12 25h8v3h-8z" fill="#7a1616" />
-	<path d="M16 2v2" stroke="#7a1616" stroke-width="2" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+	<!-- A placeholder: a red lantern. Replace it with the project's own mark.
+	     public/favicon.svg is a copy of this file: change the two together. -->
+	<defs>
+		<radialGradient id="glass" cx="50%" cy="42%" r="62%">
+			<stop offset="0" stop-color="#ffc2a8" />
+			<stop offset="0.38" stop-color="#f0473d" />
+			<stop offset="1" stop-color="#a3151a" />
+		</radialGradient>
+		<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#f3cf8e" />
+			<stop offset="1" stop-color="#c8923f" />
+		</linearGradient>
+	</defs>
+	<path d="M32 3v6" stroke="url(#brass)" stroke-width="3" stroke-linecap="round" />
+	<rect x="22" y="8" width="20" height="7" rx="2.5" fill="url(#brass)" />
+	<rect x="13" y="14" width="38" height="36" rx="14" fill="url(#glass)" />
+	<path
+		d="M32 14v36M22.5 15.5c-3.5 9-3.5 24 0 33M41.5 15.5c3.5 9 3.5 24 0 33"
+		stroke="#7a1616"
+		stroke-opacity="0.4"
+		stroke-width="1.5"
+	/>
+	<rect x="22" y="49" width="20" height="7" rx="2.5" fill="url(#brass)" />
+	<path d="M32 56v5" stroke="url(#brass)" stroke-width="3" stroke-linecap="round" />
 </svg>
