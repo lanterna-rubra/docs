@@ -145,12 +145,11 @@ connections:
     provider: github
     organization: acme-labs
     mode: read-only
-catalog:
-  standard: false
 ```
 
-Setting `standard: false` leaves the built-in catalog out of this trial so you can see
-exactly what your own recipe does.
+Lanterna Rubra has no recipes of its own. This file names no
+[packages of recipes](../../guides/recipe-packages/) either, so the recipe you write next is
+the only one in this trial and you can see exactly what it does.
 
 ### Write the recipe
 
@@ -236,12 +235,12 @@ to keep an earlier database separate.
 mkdir -m 700 "$HOME/lr-trial" && cd "$HOME/lr-trial"
 ```
 
-Download the [single-server Compose file for v0.4.0](https://github.com/lanterna-rubra/lanterna-rubra/blob/v0.4.0/deploy/compose/compose.yml).
+Download the [single-server Compose file of version %LR_VERSION%](https://github.com/lanterna-rubra/lanterna-rubra/blob/v%LR_VERSION%/deploy/compose/compose.yml).
 It defines PostgreSQL 18 and the Lanterna Rubra server, which includes the web UI.
 
 ```bash
 curl -fL -o compose.yml \
-  https://raw.githubusercontent.com/lanterna-rubra/lanterna-rubra/v0.4.0/deploy/compose/compose.yml
+  https://raw.githubusercontent.com/lanterna-rubra/lanterna-rubra/v%LR_VERSION%/deploy/compose/compose.yml
 ```
 
 ### Move the private key
@@ -262,11 +261,11 @@ give that user read access to just the key with `setfacl -m u:10001:r ./github-a
 ### Create the local settings
 
 Open a new plain text file in your editor and save it as `.env` next to `compose.yml`.
-Use this short version of the [example settings](https://github.com/lanterna-rubra/lanterna-rubra/blob/v0.4.0/deploy/compose/.env.example).
+Use this short version of the [example settings](https://github.com/lanterna-rubra/lanterna-rubra/blob/v%LR_VERSION%/deploy/compose/.env.example).
 
 ```dotenv title=".env"
 COMPOSE_PROJECT_NAME=lr-trial
-LR_IMAGE=ghcr.io/lanterna-rubra/lanterna-rubra:0.4.0
+LR_IMAGE=ghcr.io/lanterna-rubra/lanterna-rubra:%LR_VERSION%
 LR_CONTROL_REPO=https://github.com/acme-labs/lanterna-control
 LR_GITHUB_APP_ID=1234567
 LR_GITHUB_PRIVATE_KEY_PATH=./github-app.pem
@@ -395,7 +394,7 @@ have a list of projects to follow up on.
 To make the standard count toward scores, open `policies/baseline.yml` in GitHub, click
 the pencil icon and change `enforcement: advisory` to `enforcement: enforced`. Commit
 the change to the default branch and start another incremental run. GitHub access stays
-read-only. You can use [policies and exemptions](https://github.com/lanterna-rubra/lanterna-rubra/blob/v0.4.0/docs/policies.md)
+read-only. You can use [policies](../../guides/policies/) and [exemptions](../../guides/exemptions/)
 to introduce a standard gradually.
 
 While your computer and containers are running, the default schedule starts a run
@@ -403,7 +402,7 @@ at **01:00 UTC**. It checks what changed and runs a full check when the last ful
 is at least seven days old.
 
 If you maintain projects under several owners, **Only on this account** limits this App
-to the owner you picked. See [connecting several organizations](https://github.com/lanterna-rubra/lanterna-rubra/blob/v0.4.0/docs/github-app.md#several-organizations)
+to the owner you picked. See [connecting several organizations](../../server/github-app/#several-organizations)
 before changing the App's visibility.
 
 ## Stop or remove the trial
@@ -475,7 +474,7 @@ Open **Runs** and click the run number to see its stages and any recorded error.
   recipe IDs. If you added a `package.json`, the server also requires a lockfile.
 - **401, 403 or installation not found** — Match the App ID to the downloaded key,
   verify the owner in both configuration files, and check that the installation and
-  permissions were approved. Review [the permissions Lanterna Rubra uses](https://github.com/lanterna-rubra/lanterna-rubra/blob/v0.4.0/docs/github-app.md).
+  permissions were approved. Review [the permissions Lanterna Rubra uses](../../server/github-app/).
 - **Missing repository** — Check the App's repository selection in step 7. Confirm
   the repository belongs to this owner, has a commit, is active and isn't a fork.
 - **Still Failing** — Check the spelling and case of `CHANGELOG.md` on the default
@@ -483,3 +482,16 @@ Open **Runs** and click the run number to see its stages and any recorded error.
 
 After fixing a GitHub setting or committing a correction, use **Runs → Start a full run**
 to retry. If you changed the local settings, run `docker compose up -d --no-build` first.
+
+For anything not listed here, see [Troubleshooting](../../server/troubleshooting/).
+
+## Where next
+
+- [Your first recipe](../first-recipe/): install the `lr` command line, then write, test and
+  run recipes on your own machine, with fixes.
+- [Decide where a standard applies](../../guides/policies/) and
+  [roll it out](../../guides/roll-out/) without turning every score red on the first night.
+- [Let it open pull requests](../../guides/fixes/): the trial is read-only, and stays so
+  until you say otherwise.
+- [Install with Docker Compose](../../server/install/) when the trial becomes an installation
+  other people use.

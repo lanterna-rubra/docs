@@ -17,7 +17,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <CardGrid stagger>
 	<Card title="Standards as recipes" icon="document">
@@ -25,8 +25,9 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 		protected — and, where it makes sense, knows the fix. A few lines of YAML, or TypeScript.
 	</Card>
 	<Card title="Every repository, every night" icon="star">
-		The server reads a whole GitHub organization, evaluates each repository against the recipes
-		that apply to it, and after the first run looks again only at what changed.
+		The server reads a whole organization at GitHub or Azure DevOps, evaluates each repository
+		against the recipes that apply to it, and after the first run looks again only at what
+		changed.
 	</Card>
 	<Card title="Scores that mean something" icon="information">
 		Policies say which standards count where. Every repository gets a score, every failure is
@@ -36,4 +37,39 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 		A fix is made on a copy and checked before anyone sees it, then delivered as one pull
 		request. It never merges: people do.
 	</Card>
+</CardGrid>
+
+## Find your way
+
+<CardGrid>
+	<LinkCard
+		title="Write recipes"
+		description="Install lr, write a check in YAML or TypeScript, test it, give it a fix."
+		href="start/first-recipe/"
+	/>
+	<LinkCard
+		title="Apply standards"
+		description="Policies, exemptions, scores, and rolling a standard out without surprises."
+		href="guides/policies/"
+	/>
+	<LinkCard
+		title="Open pull requests"
+		description="From a read-only installation to a first fix, auto mode and campaigns."
+		href="guides/fixes/"
+	/>
+	<LinkCard
+		title="Run the server"
+		description="Docker Compose or Kubernetes, the GitHub App, Azure DevOps, sign-in, upgrades."
+		href="server/install/"
+	/>
+	<LinkCard
+		title="Look things up"
+		description="Every command, field, setting, endpoint and metric."
+		href="reference/cli/"
+	/>
+	<LinkCard
+		title="Learn from examples"
+		description="A complete control repo, recipes to copy, and practices that hold up."
+		href="examples/control-repo/"
+	/>
 </CardGrid>
