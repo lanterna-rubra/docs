@@ -33,11 +33,24 @@ The site is then at <http://localhost:4321>, and a saved page is reloaded by its
 |---|---|
 | `src/content/docs/` | The pages. A file is a page, and its path is its address. |
 | `src/content/docs/index.mdx` | The landing page. |
-| `src/assets/` | Pictures a page shows: the screenshots, the badge. |
-| `astro.config.mjs` | The site's title, its sidebar, where it is served, and the version of Lanterna Rubra it is written for. |
-| `src/styles/custom.css` | The site's colors. |
-| `public/` | Files served as they are: the favicon. |
+| `src/assets/` | Pictures a page shows: the screenshots, the badge, and `lantern.svg`, the mark in the header and on the landing page. |
+| `astro.config.mjs` | The site's title, its sidebar, its fonts, the themes of its code blocks, where it is served, and the version of Lanterna Rubra it is written for. |
+| `src/styles/custom.css` | The look of the site, all of it: colors, type, the header and the sidebar, cards, the landing page. |
+| `src/components/Head.astro` | Puts the two fonts in every page. The one component of Starlight the site replaces. |
+| `public/` | Files served as they are: the favicon, a copy of `lantern.svg`. |
 | `.github/workflows/deploy.yml` | Builds every pull request; publishes `main`. |
+
+## The look
+
+The colors are the variables at the top of `src/styles/custom.css`, once for the dark theme and
+once for the light one: warm grays, and one red. Change them there and the whole site follows.
+Starlight keeps its own styles in cascade layers, so a rule in that file wins over them as it is.
+
+The fonts are Geist and Geist Mono. Astro fetches them from Fontsource when it builds, and the
+site serves them itself; to change one, change its name in `astro.config.mjs`.
+
+The lantern is a placeholder for the project's own mark: replace `src/assets/lantern.svg` and
+`public/favicon.svg` together.
 
 ## Adding a page
 

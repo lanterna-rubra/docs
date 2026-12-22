@@ -3,6 +3,8 @@ title: Lanterna Rubra
 description: Repository standards as code — written by an organization as tested recipes, and held on every repository it owns.
 template: splash
 hero:
+  image:
+    file: ../../assets/lantern.svg
   tagline: Repository standards as code. Write them once, as small tested recipes, and hold every repository you own to them.
   actions:
     - text: Quick start
@@ -17,9 +19,22 @@ hero:
       variant: minimal
 ---
 
+import { Image } from 'astro:assets';
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import overviewDark from '../../assets/overview-dark.png';
+import overviewLight from '../../assets/overview-light.png';
 
-<CardGrid stagger>
+<div class="lr-showcase not-content">
+	<Image
+		src={overviewDark}
+		class="light:sl-hidden"
+		loading="eager"
+		alt="The overview page: the organization's score over time, repositories by grade, open findings by severity."
+	/>
+	<Image src={overviewLight} class="dark:sl-hidden" alt="" />
+</div>
+
+<CardGrid>
 	<Card title="Standards as recipes" icon="document">
 		A recipe checks one thing — that a repository has a license, that its default branch is
 		protected — and, where it makes sense, knows the fix. A few lines of YAML, or TypeScript.

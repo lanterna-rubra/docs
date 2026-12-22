@@ -1,0 +1,10 @@
+---
+// Starlight's head, and after it the two fonts of the site. The fonts themselves are named in
+// astro.config.mjs; src/styles/custom.css gives them to Starlight.
+import { Font } from 'astro:assets';
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<Default />
+<Font cssVariable="--lr-font-sans" preload />
+<Font cssVariable="--lr-font-mono" />
